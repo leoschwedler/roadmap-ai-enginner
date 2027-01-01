@@ -4,6 +4,30 @@
   html {
     scroll-behavior: smooth;
   }
+
+  body {
+    background-color: #0a0f1e;
+    overflow-x: clip;
+  }
+
+  /* Foco visível consistente para navegação por teclado. */
+  :focus-visible {
+    outline: 3px solid #22d3ee;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
 }
 
 .bg-tech-grid {
