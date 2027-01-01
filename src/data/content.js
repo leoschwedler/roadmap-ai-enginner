@@ -1,204 +1,248 @@
-export const CHECKOUT_BASE_URL = "https://pay.kiwify.com.br/eN0zJkg";
-export const SUPPORT_EMAIL = "developerschwedler@gmail.com";
-export const PRICE_DISPLAY = "R$ 37,00";
-
 /**
- * Repassa parâmetros de rastreamento (utm_* e fbclid) da URL atual para o checkout da Kiwify.
+ * AI Engineer 2027 — Kit Prático de Campo (reformulação 2027)
+ * Dados centralizados da landing. Preços e escopos aprovados por Leonardo
+ * em 2027-01-01: Essencial R$ 19,90 / Completo R$ 37,00.
+ *
+ * Checkouts reais da Kiwify por plano. A amostra gratuita é hospedada no
+ * próprio site, em public/amostra-gratuita-M2-03-rag.pdf.
  */
-export function getCheckoutUrl() {
-  if (typeof window === "undefined") return CHECKOUT_BASE_URL;
-  const currentParams = new URLSearchParams(window.location.search);
-  const target = new URL(CHECKOUT_BASE_URL);
-  currentParams.forEach((value, key) => {
-    if (key.startsWith("utm_") || key === "fbclid" || key === "src" || key === "sck") {
-      target.searchParams.set(key, value);
-    }
-  });
-  return target.toString();
-}
-
-export const HERO_DATA = {
-  badge: "ROADMAP.SH/AI-ENGINEER • 2027",
-  headline: "Domine o Roadmap de AI Engineer para 2027 em 15 guias práticos",
-  subheadline:
-    "Chega de tutoriais soltos. Tenha diagramas, tabelas comparativas, snippets em Python e checklists para colocar LLMs, RAG, Agentes, MCP e Evals em produção.",
-  cta: "Quero meu Kit Prático",
-  microcopy: "Pagamento único de R$ 37,00 • Acesso imediato na Kiwify • 15 PDFs",
+export const CHECKOUT_URLS = {
+  essencial: "https://pay.kiwify.com.br/MHZYPU9",
+  completo: "https://pay.kiwify.com.br/eN0zJkg",
 };
 
-export const WHY_AI_ENGINEER = {
-  title: "De tutoriais soltos para engenharia de produção",
-  subtitle:
-    "Times de tech em 2027 buscam devs que sabem estruturar contexto, RAG, MCP e testes contra alucinação.",
-  codeLeftTitle: "JEITO ANTIGO (CAOS)",
-  codeLeft: `prompt = f"Responda sobre {pdf_inteiro}"
-resp = llm.call(prompt)
-# ❌ Estoura tokens e custo
-# ❌ Alucina sem citar fonte`,
-  codeRightTitle: "PADRÃO AI ENGINEER 2027",
-  codeRight: `chunks = qdrant.search(vec, filter={"tenant": id})
-resp = client.beta.chat.completions.parse(
-    model="gpt-4o-mini",
-    response_format=RespostaCitada,
-    temperature=0
-) # ✅ Contexto isolado, JSON e Eval`,
-  pillars: [
-    {
-      title: "Baseado no Roadmap Oficial",
-      desc: "100% alinhado aos tópicos do roadmap.sh/ai-engineer, sem teoria acadêmica pesada.",
-    },
-    {
-      title: "Direto ao Ponto em PDF",
-      desc: "Guias de 3 a 4 páginas para consultar ao lado do VS Code, sem 40h de vídeo.",
-    },
-    {
-      title: "Código & JSON Prontos",
-      desc: "Snippets com OpenAI SDK, OpenRouter, Ollama, Qdrant, FastMCP e Pydantic.",
-    },
-    {
-      title: "Foco em Produção 2027",
-      desc: "Inclui MCP, Evals (RAGAS/DeepEval), Guardrails e redução de custos.",
-    },
-  ],
-};
+export const FREE_SAMPLE_URL = "/amostra-gratuita-M2-03-rag.pdf";
 
-export const BEFORE_AFTER = {
-  before: [
-    "Pular entre vídeos sem saber qual tema estudar primeiro",
-    "Confundir RAG com Fine-Tuning e errar na escolha do Vector DB",
-    "Prompts frágeis que quebram com entradas inesperadas",
-    "Não saber medir alucinações em projetos ou entrevistas",
-  ],
-  after: [
-    "Ordem exata: Modelos → Contexto → RAG/Agentes/MCP → Evals",
-    "Tabelas prontas para escolher APIs, embeddings e bancos vetoriais",
-    "Structured Outputs (Pydantic), retries, caching e guardrails",
-    "3 projetos de portfólio e 8 perguntas reais de entrevista",
-  ],
-};
+export const SUPPORT_EMAIL = "developerschwedler@gmail.com";
+
+export const PLANS = [
+  {
+    id: "essencial",
+    contentId: "ai-engineer-2027-essencial",
+    name: "Essencial",
+    price: 19.9,
+    priceDisplay: "R$ 19,90",
+    tagline: "Os 15 guias revisados para estudar e praticar por conta própria.",
+    cta: "Quero o Essencial — R$ 19,90",
+    featured: false,
+    includes: [
+      "15 guias revisados em PDF, em 3 módulos",
+      "Trilha sugerida de 30 dias, guia a guia",
+      "Um exercício verificável por guia, com critério de conclusão",
+      "Checklists de cada guia",
+      "Glossário e referências com versões registradas",
+    ],
+    excludes: [
+      "Repositório executável do projeto",
+      "Dataset de documentos e perguntas",
+      "Templates editáveis",
+      "Projeto final guiado passo a passo",
+      "Atualizações durante 2027",
+    ],
+  },
+  {
+    id: "completo",
+    contentId: "ai-engineer-2027-completo",
+    name: "Completo",
+    price: 37.0,
+    priceDisplay: "R$ 37,00",
+    tagline: "Tudo do Essencial, com o projeto pronto para rodar, medir e adaptar.",
+    cta: "Quero o Completo — R$ 37,00",
+    featured: true,
+    includes: [
+      "Tudo do plano Essencial",
+      "Repositório executável do assistente da Loja Aurora, com testes automatizados",
+      "Dataset fictício de documentos e perguntas para evals",
+      "Templates: prompt, checklist de go-live, planilha de custos e README de portfólio",
+      "Projeto final guiado, com critérios de pronto",
+      "Changelog do material",
+      "Atualizações corretivas e de compatibilidade durante 2027",
+    ],
+    excludes: [
+      "Módulos novos além dos 15 guias",
+      "Mentoria, revisão individual de código ou comunidade",
+      "Certificado",
+    ],
+  },
+];
+
+export const COMPARISON_ROWS = [
+  { label: "15 guias revisados (PDF) em 3 módulos", essencial: true, completo: true },
+  { label: "Trilha sugerida de 30 dias", essencial: true, completo: true },
+  { label: "Exercício verificável por guia", essencial: true, completo: true },
+  { label: "Checklists, glossário e referências", essencial: true, completo: true },
+  { label: "Repositório executável com testes", essencial: false, completo: true },
+  { label: "Dataset fictício para evals", essencial: false, completo: true },
+  { label: "Templates editáveis", essencial: false, completo: true },
+  { label: "Projeto final guiado com critérios de pronto", essencial: false, completo: true },
+  { label: "Changelog do material", essencial: false, completo: true },
+  {
+    label: "Atualizações corretivas e de compatibilidade em 2027",
+    essencial: false,
+    completo: true,
+  },
+];
 
 export const MODULES = [
   {
-    code: "MÓDULO 01",
-    title: "Fundamentos, Modelos & Context Engineering",
-    desc: "Para aplicar no mesmo dia em um projeto real.",
-    pdfs: [
-      "M1-01 • Mapa Completo do AI Engineer 2027",
-      "M1-02 • Como LLMs Funcionam (Tokens, Sampling, Caching)",
-      "M1-03 • Comparativo de Modelos e APIs (OpenRouter & Ollama)",
-      "M1-04 • Prompt & Context Engineering (CoT, ReAct, JSON)",
-      "M1-05 • Checklist de Setup & Primeiro App Resiliente",
+    code: "Módulo 1",
+    title: "Fundamentos e modelos",
+    desc: "Entender o terreno, escolher modelo com critério e subir o primeiro cliente que não quebra na primeira falha de rede.",
+    guides: [
+      {
+        code: "M1-01",
+        title: "Mapa do AI Engineer: o que construir e em que ordem",
+        delivery: "Mapa de camadas do assistente e plano de estudo com entregas por guia",
+      },
+      {
+        code: "M1-02",
+        title: "Como LLMs funcionam na prática: tokens, contexto e sampling",
+        delivery: "Estimativa de tokens e custo de uma conversa, com premissas explícitas",
+      },
+      {
+        code: "M1-03",
+        title: "Escolha e roteamento de modelos e APIs",
+        delivery: "Matriz de decisão preenchida e configuração por ambiente, sem modelo fixo no código",
+      },
+      {
+        code: "M1-04",
+        title: "Prompt e context engineering para devs",
+        delivery: "Prompt de triagem versionado e saída estruturada validada por schema",
+      },
+      {
+        code: "M1-05",
+        title: "Setup e primeiro app com LLM",
+        delivery: "Cliente resiliente executável, com retry, timeout e log de uso e custo estimado",
+      },
     ],
   },
   {
-    code: "MÓDULO 02",
-    title: "O Core: Embeddings, RAG, Agentes & MCP",
-    desc: "A engenharia central cobrada em vagas de AI Engineer.",
-    pdfs: [
-      "M2-01 • Embeddings & Busca Semântica na Prática",
-      "M2-02 • Guia Comparativo de Vector Databases",
-      "M2-03 • Arquitetura RAG Passo a Passo",
-      "M2-04 • AI Agents & Function Calling",
-      "M2-05 • Guia Prático de MCP (Model Context Protocol)",
+    code: "Módulo 2",
+    title: "RAG, agentes e MCP",
+    desc: "O núcleo do assistente: responder a partir dos documentos da loja, consultar pedidos com autorização e expor ferramentas via MCP.",
+    guides: [
+      {
+        code: "M2-01",
+        title: "Embeddings e busca semântica",
+        delivery: "Ranking top-k sobre os documentos da Loja Aurora, com scores interpretados",
+      },
+      {
+        code: "M2-02",
+        title: "Bancos vetoriais: como escolher sem cair em hype",
+        delivery: "Decisão registrada (baseline local × serviço), com critérios e filtro por tenant",
+      },
+      {
+        code: "M2-03",
+        title: "Arquitetura RAG passo a passo",
+        delivery: "Pipeline ingestão → busca → resposta com citações e recusa sem evidência",
+        sample: true,
+      },
+      {
+        code: "M2-04",
+        title: "Agentes e function calling com limites",
+        delivery: "Consulta de pedido via ferramenta, com autorização, idempotência e escalonamento",
+      },
+      {
+        code: "M2-05",
+        title: "MCP na prática: servidor local de ferramentas",
+        delivery: "Servidor MCP local expondo a consulta de pedidos, testável por JSON-RPC",
+      },
     ],
   },
   {
-    code: "MÓDULO 03",
-    title: "Produção, Segurança, Evals & Carreira 2027",
-    desc: "O que leva seu código do protótipo para produção.",
-    pdfs: [
-      "M3-01 • Evals & Testes Contra Alucinação (RAGAS)",
-      "M3-02 • Observabilidade, Custos e Latência (Langfuse)",
-      "M3-03 • Segurança, Prompt Injection & Guardrails",
-      "M3-04 • Checklist de Deploy, Multimodal & AI Coding",
-      "M3-05 • Guia de Portfólio & Entrevistas 2027",
+    code: "Módulo 3",
+    title: "Produção, segurança e carreira",
+    desc: "Medir antes de acreditar, enxergar custo e latência, fechar as brechas óbvias e operar com rollback ensaiado.",
+    guides: [
+      {
+        code: "M3-01",
+        title: "Evals: medir antes de acreditar",
+        delivery: "Runner de evals sobre dataset versionado, com relatório e métricas definidas",
+      },
+      {
+        code: "M3-02",
+        title: "Observabilidade, custos e latência",
+        delivery: "Tracing estruturado por requisição e planilha de custo por conversa",
+      },
+      {
+        code: "M3-03",
+        title: "Segurança, prompt injection e guardrails",
+        delivery: "Mascaramento de PII antes de serviços externos e guardrails de entrada/saída testados",
+      },
+      {
+        code: "M3-04",
+        title: "Deploy e operação (com apêndice multimodal/coding tools)",
+        delivery: "Healthcheck, configuração de deploy e plano de rollback documentados e testados localmente",
+      },
+      {
+        code: "M3-05",
+        title: "Portfólio e entrevistas a partir do projeto",
+        delivery: "README de portfólio com arquitetura, métricas com método, limitações e roteiro de entrevista",
+      },
     ],
   },
 ];
 
-export const AUDIENCE = [
-  {
-    title: "Devs Júnior e Pleno",
-    desc: "Que já programam e querem dominar IA aplicada, RAG e Agentes.",
-  },
-  {
-    title: "Estudantes de Tech",
-    desc: "Que precisam de um mapa visual organizado para estudar sem se perder.",
-  },
-  {
-    title: "Transição para IA",
-    desc: "Profissionais de TI e Dados migrando para AI Engineering em 2027.",
-  },
-  {
-    title: "Quem prefere prática",
-    desc: "Devs que preferem diagramas e código em 10 min a aulas longas.",
-  },
+export const PROJECT_STEPS = [
+  { label: "Cliente resiliente", detail: "retry, timeout e custo estimado", guide: "M1-05" },
+  { label: "RAG com citações", detail: "responde das políticas ou recusa", guide: "M2-03" },
+  { label: "Ferramenta de pedidos", detail: "autorização e escalonamento", guide: "M2-04" },
+  { label: "Servidor MCP local", detail: "ferramentas testáveis por JSON-RPC", guide: "M2-05" },
+  { label: "Evals e guardrails", detail: "medir, mascarar PII, conter injection", guide: "M3-01 · M3-03" },
+  { label: "Deploy com rollback", detail: "healthcheck e plano ensaiado", guide: "M3-04" },
 ];
 
-export const DELIVERY_STEPS = [
-  {
-    step: "01",
-    title: "Pagamento Único",
-    desc: "Pix ou cartão na Kiwify por R$ 37,00, sem mensalidades.",
-  },
-  {
-    step: "02",
-    title: "Acesso Imediato",
-    desc: "O link da Área de Membros chega no seu e-mail na hora.",
-  },
-  {
-    step: "03",
-    title: "Baixe os 15 PDFs",
-    desc: "Consulte no PC, tablet ou celular enquanto coda.",
-  },
+export const FOR_YOU = [
+  "Você já escreve Python (funções, classes simples, ambiente virtual, JSON) e quer construir aplicações com LLM além da demo.",
+  "Você quer uma ordem de estudo com entregas pequenas e verificáveis, em vez de tutoriais soltos.",
+  "Você prefere ler, rodar código e conferir critérios de pronto a assistir horas de vídeo.",
 ];
 
-export const PDF_PREVIEWS = [
-  {
-    code: "M1-01 • MAPA DO ROADMAP",
-    title: "AI Engineer vs. ML Engineer",
-    image: "/images/preview-m1-01.png",
-    caption: "Tabela comparativa e as 4 camadas da stack de IA.",
-  },
-  {
-    code: "M2-03 • ARQUITETURA RAG",
-    title: "Pipeline RAG com SDK Direto",
-    image: "/images/preview-m2-03.png",
-    caption: "Chunking, reranking e código limpo sem caixa-preta.",
-  },
-  {
-    code: "M2-05 • MODEL CONTEXT PROTOCOL",
-    title: "Arquitetura MCP na Prática",
-    image: "/images/preview-m2-05.png",
-    caption: "Fluxo Host, Client, Server e servidor FastMCP.",
-  },
-  {
-    code: "M3-01 • EVALS & QUALIDADE",
-    title: "LLM-as-a-Judge & RAGAS",
-    image: "/images/preview-m3-01.png",
-    caption: "Testes automatizados contra alucinação com Pydantic.",
-  },
+export const NOT_FOR_YOU = [
+  "Quem ainda não programa: o kit pressupõe Python 3.11+ e terminal básico, e não ensina a linguagem do zero.",
+  "Quem procura curso de machine learning, matemática ou treino de modelos — não é o escopo.",
+  "Quem espera mentoria, comunidade, certificado ou garantia de emprego — nada disso faz parte do produto.",
 ];
 
 export const FAQS = [
   {
-    q: "Preciso saber matemática avançada ou Machine Learning?",
-    a: "Não. O foco de AI Engineering em 2027 é integrar LLMs via APIs, Context Engineering, RAG, Agentes, MCP e Evals usando engenharia de software prática.",
+    q: "Preciso saber o quê antes de começar?",
+    a: "Python 3.11 ou superior instalado, terminal básico e Git básico (clonar e commitar). O kit pressupõe que você já escreve funções e classes simples e lê JSON. Não exige matemática avançada nem treino de modelos.",
   },
   {
-    q: "O material é em vídeo ou 100% em PDF?",
-    a: "100% em PDF (15 guias organizados em 3 módulos), pensado para consulta rápida com diagramas, tabelas, snippets de código e checklists.",
+    q: "Qual é o formato do material?",
+    a: "15 guias em PDF, organizados em 3 módulos e conectados a um único projeto: o assistente de suporte da Loja Aurora, uma empresa fictícia. Cada guia termina com uma entrega verificável e um exercício com critério de conclusão. Não é um curso em vídeo.",
   },
   {
-    q: "Qual linguagem aparece nos códigos?",
-    a: "Os exemplos usam Python e JSON Schema (padrão em IA), mas os conceitos e APIs OpenAI-compatible servem diretamente para TypeScript/Node.js.",
+    q: "Qual a diferença entre Essencial e Completo?",
+    a: "O Essencial (R$ 19,90) traz os 15 guias, a trilha sugerida de 30 dias, os exercícios, checklists, glossário e referências. O Completo (R$ 37,00) inclui tudo isso e mais o repositório executável do projeto com testes, o dataset fictício, os templates, o projeto final guiado, o changelog e atualizações corretivas e de compatibilidade durante 2027.",
   },
   {
-    q: "Como recebo o material após comprar?",
-    a: "Assim que o Pix ou cartão aprovar, a Kiwify envia o acesso à Área de Membros para o seu e-mail com os 15 PDFs liberados.",
+    q: "Preciso pagar alguma API para estudar?",
+    a: "Não é exigida nenhuma chave paga: o projeto do plano Completo roda com provedor mock/local determinístico. Se você optar por conectar um provedor real de LLM ou nuvem, os custos dessa escolha são seus e não estão incluídos no preço do kit.",
   },
   {
-    q: "Tem garantia?",
-    a: "Sim, garantia incondicional de 7 dias pela própria Kiwify. Se não fizer sentido para você, basta pedir reembolso integral.",
+    q: "A trilha de 30 dias garante que vou aprender tudo em 30 dias?",
+    a: "Não. É um roteiro sugerido, com carga de referência de 45 a 90 minutos por dia. Quem tem menos tempo estica o calendário: o critério de avanço são as entregas de cada guia, não os dias no calendário.",
+  },
+  {
+    q: "Já comprei a versão anterior por R$ 37,00. E agora?",
+    a: "Compradores atuais que pagaram R$ 37,00 recebem o plano Completo revisado, sem retirada de conteúdo já vendido. Se o acesso não aparecer na sua área de membros da Kiwify após o relançamento, fale com o suporte pelo e-mail desta página.",
+  },
+  {
+    q: "Como recebo o material depois de comprar?",
+    a: "A compra e a entrega são feitas pela Kiwify: após a confirmação do pagamento, o acesso ao material do plano escolhido fica disponível na sua área de membros, no e-mail usado na compra.",
+  },
+  {
+    q: "Como funciona a garantia de 7 dias?",
+    a: "Você tem 7 dias de garantia a partir da compra. Se o kit não fizer sentido para você, peça o reembolso pela Kiwify ou pelo suporte, conforme a configuração final do checkout.",
+  },
+  {
+    q: "As atualizações de 2027 incluem módulos novos?",
+    a: "Não. No plano Completo, as atualizações durante 2027 são corretivas e de compatibilidade do material existente, registradas em changelog. Módulos novos, mentoria, suporte individual e comunidade não fazem parte da oferta.",
+  },
+  {
+    q: "O repositório é um produto pronto para clientes reais?",
+    a: "Não. É um projeto didático de referência: faltam, por exemplo, autenticação real de usuários, filas e integrações com sistemas de verdade. Cada guia aponta onde o exemplo simplifica, para você saber o que precisaria endurecer antes de produção.",
   },
 ];
